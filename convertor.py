@@ -1,3 +1,5 @@
+import os
+
 import openpyxl
 
 
@@ -5,8 +7,10 @@ from ABBYY import CloudOCR
 
 def convertor(file_name):
     '''Converts pdf file to xlsx format (excel)'''
-    ocr_engine = CloudOCR(application_id='3310c60a-f8f7-43b9-b6b4-a1fb58f35da3',
-                        password='LkTD7NDTiCiHBt9hULyGO1hu')
+    ocr_engine = CloudOCR(
+        application_id=os.environ['ABBYY_APPID'],
+        password=os.environ['ABBYY_PASSWORD'],
+    )
 
 
     pdf = open(f'{file_name}.pdf', 'rb')
